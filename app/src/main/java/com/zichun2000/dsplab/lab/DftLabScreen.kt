@@ -25,7 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 import com.zichun2000.dsplab.dsp.dft
 import com.zichun2000.dsplab.dsp.sineSamples
 import kotlin.math.abs
@@ -46,40 +48,40 @@ fun DftLabScreen() {
     val coherent = frequency / resolution - kotlin.math.round(frequency / resolution)
     val coherentTone = abs(coherent) < 1e-5
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("DFT & Frequency Spectrum", style = MaterialTheme.typography.headlineSmall)
-        Text("Investigate frequency resolution by changing N, then compare a tone aligned with a DFT bin to one between bins.", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.lab_dft), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.dft_intro), style = MaterialTheme.typography.bodyMedium)
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("1 · Parameters", style = MaterialTheme.typography.titleMedium)
-            Text("Signal frequency  ${"%.0f".format(frequency)} Hz"); Slider(frequency, { frequency = it }, valueRange = 500f..3500f)
-            Text("Sampling frequency  ${"%.0f".format(sampleRate)} Hz"); Slider(sampleRate, { sampleRate = it }, valueRange = 4000f..16000f)
-            Text("DFT length  N = $n"); Slider(n.toFloat(), { n = it.toInt().coerceIn(32, 256) }, valueRange = 32f..256f, steps = 6)
+            Text(stringResource(R.string.lab_parameters_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.dft_signal_frequency, frequency)); Slider(frequency, { frequency = it }, valueRange = 500f..3500f)
+            Text(stringResource(R.string.dft_sampling_frequency, sampleRate)); Slider(sampleRate, { sampleRate = it }, valueRange = 4000f..16000f)
+            Text(stringResource(R.string.dft_length, n)); Slider(n.toFloat(), { n = it.toInt().coerceIn(32, 256) }, valueRange = 32f..256f, steps = 6)
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("2 · Time domain", style = MaterialTheme.typography.titleMedium)
-            SpectrumPlot(samples, -1, (n - 1).toDouble(), "Sample n", "Amplitude", Modifier.fillMaxWidth().height(220.dp))
+            Text(stringResource(R.string.dft_time_heading), style = MaterialTheme.typography.titleMedium)
+            SpectrumPlot(samples, -1, (n - 1).toDouble(), stringResource(R.string.axis_sample_n), stringResource(R.string.label_amplitude), Modifier.fillMaxWidth().height(220.dp))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("3 · Frequency domain", style = MaterialTheme.typography.titleMedium)
-            SpectrumPlot(positive.map { it.magnitude }, positive.indexOf(peak), (sampleRate / 2f).toDouble(), "Frequency (Hz)", "Magnitude", Modifier.fillMaxWidth().height(280.dp))
-            Text("Resolution: ${"%.2f".format(resolution)} Hz/bin")
-            Text("Detected peak: ${"%.2f".format(peak?.frequency ?: 0.0)} Hz  (bin $peakBin)", style = MaterialTheme.typography.titleSmall)
-            Text(if (coherentTone) "✓ Input frequency is aligned with a DFT bin." else "⚠ Input frequency lies between bins; leakage is expected.")
-            Text("Peak error: ${"%.2f".format(binError)} Hz")
+            Text(stringResource(R.string.dft_frequency_heading), style = MaterialTheme.typography.titleMedium)
+            SpectrumPlot(positive.map { it.magnitude }, positive.indexOf(peak), (sampleRate / 2f).toDouble(), stringResource(R.string.axis_frequency_hz), stringResource(R.string.axis_magnitude), Modifier.fillMaxWidth().height(280.dp))
+            Text(stringResource(R.string.dft_resolution, resolution))
+            Text(stringResource(R.string.dft_detected_peak, peak?.frequency ?: 0.0, peakBin), style = MaterialTheme.typography.titleSmall)
+            Text(if (coherentTone) stringResource(R.string.dft_bin_aligned) else stringResource(R.string.dft_leakage_expected))
+            Text(stringResource(R.string.dft_peak_error, binError))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("4 · Investigation task", style = MaterialTheme.typography.titleMedium)
-            Text("Compare N = 32, 64, 128, and 256 while keeping Fs fixed. Then compare 1000 Hz with 1100 Hz at N = 64.")
+            Text(stringResource(R.string.lab_task_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.dft_task))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Button(onClick = { n = 32; frequency = 1000f; sampleRate = 8000f }) { Text("N=32") }
                 Button(onClick = { n = 128; frequency = 1000f; sampleRate = 8000f }) { Text("N=128") }
-                Button(onClick = { n = 64; frequency = 1100f; sampleRate = 8000f }) { Text("Between bins") }
+                Button(onClick = { n = 64; frequency = 1100f; sampleRate = 8000f }) { Text(stringResource(R.string.dft_between_bins)) }
             }
-            Text("Question: why does increasing N improve frequency resolution, and why does a non-bin-centered tone spread energy across neighboring bins?")
-            Button(onClick = { frequency = 1000f; sampleRate = 8000f; n = 64 }) { Text("Reset experiment") }
+            Text(stringResource(R.string.dft_question))
+            Button(onClick = { frequency = 1000f; sampleRate = 8000f; n = 64 }) { Text(stringResource(R.string.lab_reset)) }
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("5 · Reflection", style = MaterialTheme.typography.titleMedium)
-            LabResearchPanel("LAB04_DFT", "Compare N = 32 and N = 128, then compare 1000 Hz and 1100 Hz at N = 64. Explain frequency resolution, DFT-bin alignment, and spectral leakage using the observed plots.", mapOf("frequencyHz" to "${"%.0f".format(frequency)}", "sampleRateHz" to "${"%.0f".format(sampleRate)}", "N" to n.toString(), "resolutionHz" to "%.2f".format(resolution), "peakBin" to peakBin.toString()))
+            Text(stringResource(R.string.lab_reflection_heading), style = MaterialTheme.typography.titleMedium)
+            LabResearchPanel("LAB04_DFT", stringResource(R.string.dft_reflection), mapOf("frequencyHz" to "${"%.0f".format(frequency)}", "sampleRateHz" to "${"%.0f".format(sampleRate)}", "N" to n.toString(), "resolutionHz" to "%.2f".format(resolution), "peakBin" to peakBin.toString()))
         }}
     }
 }

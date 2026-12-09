@@ -22,7 +22,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 import com.zichun2000.dsplab.dsp.convolutionStep
 import com.zichun2000.dsplab.dsp.convolve
 import kotlin.math.max
@@ -38,38 +40,38 @@ fun ConvolutionLabScreen() {
     val detail = convolutionStep(x, h, step)
     val manual = detail.products.sum()
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Discrete Convolution", style = MaterialTheme.typography.headlineSmall)
-        Text("Compute linear convolution, inspect the overlap at each output index, and verify one output sample by hand.", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.lab_convolution), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.convolution_intro), style = MaterialTheme.typography.bodyMedium)
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("1 · Experiment mode", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.convolution_mode_heading), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { mode = 0; selectedStep = 2 }) { Text("Basic") }
-                Button(onClick = { mode = 1; selectedStep = 2 }) { Text("Smoothing") }
+                Button(onClick = { mode = 0; selectedStep = 2 }) { Text(stringResource(R.string.convolution_basic)) }
+                Button(onClick = { mode = 1; selectedStep = 2 }) { Text(stringResource(R.string.convolution_smoothing)) }
             }
             Text(if (mode == 0) "x[n] = [1, 2, 1], h[n] = [1, −1, 0.5]" else "x[n] = [1, 2, 1, 0], h[n] = [0.25, 0.5, 0.25]")
-            Text("Task: predict one y[n] before moving the step slider, then compare your calculation with the program result.")
+            Text(stringResource(R.string.convolution_task))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("2 · Convolution step", style = MaterialTheme.typography.titleMedium)
-            Text("Output index n = $step")
+            Text(stringResource(R.string.convolution_step_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.convolution_index, step))
             Slider(value = step.toFloat(), onValueChange = { selectedStep = it.toInt().coerceIn(0, y.lastIndex) }, valueRange = 0f..y.lastIndex.toFloat(), steps = max(0, y.size - 2))
-            Text("Products: ${detail.products.joinToString { "%.2f".format(it) }}")
-            Text("Sum of products = ${"%.2f".format(manual)}")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Button(onClick = { selectedStep = 0 }) { Text("Start") }; Button(onClick = { selectedStep = (step + 1).coerceAtMost(y.lastIndex) }) { Text("Next") } }
+            Text(stringResource(R.string.convolution_products, detail.products.joinToString { "%.2f".format(it) }))
+            Text(stringResource(R.string.convolution_sum, manual))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Button(onClick = { selectedStep = 0 }) { Text(stringResource(R.string.convolution_start)) }; Button(onClick = { selectedStep = (step + 1).coerceAtMost(y.lastIndex) }) { Text(stringResource(R.string.convolution_next)) } }
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("3 · Output", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.convolution_output_heading), style = MaterialTheme.typography.titleMedium)
             StemPlot(y, selected = step, Modifier.fillMaxWidth().height(220.dp))
             Text("y[n] = ${y.joinToString(prefix = "[", postfix = "]") { "%.2f".format(it) }}")
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("4 · System interpretation", style = MaterialTheme.typography.titleMedium)
-            Text(if (mode == 1) "The smoothing kernel averages neighboring samples, so rapid changes in x[n] are reduced." else "The output is formed by weighted overlap between x[n] and a reversed-and-shifted h[n].")
-            Text("At n = $step, manual sum = ${"%.2f".format(manual)} and computed y[$step] = ${"%.2f".format(y[step])}.")
+            Text(stringResource(R.string.convolution_interpretation_heading), style = MaterialTheme.typography.titleMedium)
+            Text(if (mode == 1) stringResource(R.string.convolution_smoothing_effect) else stringResource(R.string.convolution_basic_effect))
+            Text(stringResource(R.string.convolution_comparison, step, manual, y[step]))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("5 · Reflection", style = MaterialTheme.typography.titleMedium)
-            LabResearchPanel("LAB03_CONVOLUTION", "Choose Basic and Smoothing. Verify one output sample by hand. Which input samples overlap at the selected n, and why does the smoothing kernel reduce rapid variation?", mapOf("mode" to if (mode == 0) "basic" else "smoothing", "step" to step.toString(), "manualSum" to "%.2f".format(manual)))
+            Text(stringResource(R.string.lab_reflection_heading), style = MaterialTheme.typography.titleMedium)
+            LabResearchPanel("LAB03_CONVOLUTION", stringResource(R.string.convolution_reflection), mapOf("mode" to if (mode == 0) "basic" else "smoothing", "step" to step.toString(), "manualSum" to "%.2f".format(manual)))
         }}
     }
 }

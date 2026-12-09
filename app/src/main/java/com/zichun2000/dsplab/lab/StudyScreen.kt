@@ -21,7 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 
 @Composable
 fun StudyScreen() {
@@ -66,26 +68,26 @@ fun StudyScreen() {
         Modifier.padding(horizontal = 16.dp, vertical = 12.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("Learning Study", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.study_title), style = MaterialTheme.typography.headlineSmall)
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
                     when (stage) {
-                        0 -> "1 · Pre-test · Form A"
-                        1 -> "2 · Learning activity"
-                        else -> "3 · Post-test · Form B"
+                        0 -> stringResource(R.string.study_pre_heading)
+                        1 -> stringResource(R.string.study_activity_heading)
+                        else -> stringResource(R.string.study_post_heading)
                     },
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
                     when (stage) {
-                        0 -> "Complete the 12-item baseline assessment before using the learning activities."
-                        1 -> "Complete Labs 01–05, then take the parallel post-test."
-                        else -> "Complete the 12-item parallel assessment after the laboratory activities."
+                        0 -> stringResource(R.string.study_pre_description)
+                        1 -> stringResource(R.string.study_activity_description)
+                        else -> stringResource(R.string.study_post_description)
                     }
                 )
                 if (stage == 0 || stage == 2) {
-                    Text("The pre-test and post-test assess the same DSP concepts using different questions.")
+                    Text(stringResource(R.string.study_parallel_tests))
                 }
             }
         }
@@ -93,10 +95,14 @@ fun StudyScreen() {
         if (stage == 1) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("Learning pathway", style = MaterialTheme.typography.titleMedium)
-                    listOf("01  Signals", "02  Sampling", "03  Convolution", "04  DFT", "05  FIR Filter").forEach { Text(it) }
-                    Text("Activities completed: $completedLabCount / ${labIds.size}")
-                    Text("Complete all five activities and their reflection responses before taking Form B.")
+                    Text(stringResource(R.string.study_path_heading), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.study_path_signals))
+                    Text(stringResource(R.string.study_path_sampling))
+                    Text(stringResource(R.string.study_path_convolution))
+                    Text(stringResource(R.string.study_path_dft))
+                    Text(stringResource(R.string.study_path_filter))
+                    Text(stringResource(R.string.study_path_completed, completedLabCount, labIds.size))
+                    Text(stringResource(R.string.study_path_requirement))
                 }
             }
             Button(
@@ -109,29 +115,29 @@ fun StudyScreen() {
                 enabled = allLabsCompleted,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Start Post-test · Form B")
+                Text(stringResource(R.string.study_start_post))
             }
             if (!allLabsCompleted) {
-                Text("Form B becomes available after all five DSP-Lab activities are submitted.")
+                Text(stringResource(R.string.study_post_locked))
             }
         } else if (postSubmitted == 1) {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Text("✓ Post-test submitted", style = MaterialTheme.typography.titleMedium)
-                    Text("Score: $postScore / ${LearningAssessment.postItems.size}")
+                    Text(stringResource(R.string.study_post_submitted), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.study_post_score, postScore, LearningAssessment.postItems.size))
                     if (preScore >= 0) {
                         val max = LearningAssessment.postItems.size.toDouble()
                         val gain = if (max - preScore > 0) (postScore - preScore) / (max - preScore) else 0.0
-                        Text("Normalized learning gain <g>: ${"%.3f".format(gain)}")
+                        Text(stringResource(R.string.study_gain_value, gain))
                     }
-                    Text("Form B result has been saved for the Research dashboard.")
+                    Text(stringResource(R.string.study_post_saved))
                 }
             }
         } else {
             items.forEachIndexed { number, item ->
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("Q${number + 1}", style = MaterialTheme.typography.labelLarge)
+                        Text(stringResource(R.string.study_question_number, number + 1), style = MaterialTheme.typography.labelLarge)
                         Text(item.question, style = MaterialTheme.typography.titleMedium)
                         item.options.forEachIndexed { index, option ->
                             Row(Modifier.fillMaxWidth()) {
@@ -146,7 +152,7 @@ fun StudyScreen() {
                 }
             }
 
-            Text("Answered: $answered / ${items.size}", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.study_answered, answered, items.size), style = MaterialTheme.typography.titleMedium)
             Button(
                 onClick = {
                     if (answered < items.size) return@Button
@@ -167,11 +173,11 @@ fun StudyScreen() {
                 enabled = answered == items.size,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(if (stage == 0) "Submit Pre-test · Form A" else "Submit Post-test · Form B")
+                Text(if (stage == 0) stringResource(R.string.study_submit_pre) else stringResource(R.string.study_submit_post))
             }
-            if (answered < items.size) Text("Answer all ${items.size} questions before submitting.")
-            if (preSaveFailed == 1) Text("⚠ Unable to save the Pre-test result. Please try Submit again.")
-            if (postSaveFailed == 1) Text("⚠ Unable to save the Post-test result. Please try Submit again.")
+            if (answered < items.size) Text(stringResource(R.string.study_all_required, items.size))
+            if (preSaveFailed == 1) Text(stringResource(R.string.study_pre_save_failed))
+            if (postSaveFailed == 1) Text(stringResource(R.string.study_post_save_failed))
         }
     }
 }

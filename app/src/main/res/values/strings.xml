@@ -1,4 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title" translatable="false">DSP Learning Platform</string>
+    <!-- MainActivity -->
+    <string name="app_title">数字信号处理学习平台</string>
+    <string name="app_name">数字信号处理实验室</string>
+    <string name="lab_signals">离散时间信号</string>
+    <string name="lab_sampling">采样与混叠</string>
+    <string name="lab_convolution">离散卷积</string>
+    <string name="lab_dft">离散傅里叶变换与频谱</string>
+    <string name="lab_filter">FIR 低通滤波器</string>
+    <string name="lab_signals_description">生成并分析基本的离散时间信号。</string>
+    <string name="lab_sampling_description">探索采样频率与混叠的关系。</string>
+    <string name="lab_convolution_description">通过交互示例理解卷积。</string>
+    <string name="lab_dft_description">观察信号从时域到频域的变换。</string>
+    <string name="lab_filter_description">探索 FIR 滤波器及其频率响应。</string>
+    <string name="lab_toolbar_title">实验 %1$s · %2$s</string>
+    <string name="nav_back">返回</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_labs">实验</string>
+    <string name="nav_study">学习</string>
+    <string name="nav_research">研究</string>
+    <string name="home_heading">数字信号处理</string>
+    <string name="home_intro">通过可视化和参数调节，在 Android 交互实验中学习数字信号处理。</string>
+    <string name="home_lab_count">5 个交互实验</string>
+    <string name="home_lab_path">信号 → 采样 → 卷积 → DFT → FIR 滤波</string>
+    <string name="home_explore_labs">查看实验</string>
+    <string name="study_title">学习测评</string>
+    <string name="home_study_description">依次完成前测、实验和后测，评估学习成效。</string>
+    <string name="home_start_study">开始测评</string>
+    <string name="home_note">本应用是面向教学研究的轻量原型。</string>
+    <string name="labs_heading">数字信号处理实验</string>
+    <string name="labs_intro">请选择一个实验。各实验均适合在手机竖屏上操作。</string>
+    <string name="signal_intro">生成信号并测量其基本特征，观察幅度、频率、相位和衰减系数怎样影响离散序列。</string>
+    <string name="signal_type_heading">1 · 信号类型</string>
+    <string name="signal_sine">正弦</string>
+    <string name="signal_impulse">单位冲激</string>
+    <string name="signal_step">单位阶跃</string>
+    <string name="signal_exponential">指数</string>
+    <string name="signal_parameters_heading">2 · 参数</string>
+    <string name="label_amplitude">幅度</string>
+    <string name="label_frequency">频率</string>
+    <string name="label_phase">相位</string>
+    <string name="label_decay">衰减系数</string>
+    <string name="label_sample_count">采样点数：%1$d</string>
+    <string name="signal_visualization_heading">3 · 波形</string>
+    <string name="signal_samples_shown">显示采样点数：%1$d</string>
+    <string name="signal_observation_heading">4 · 定量观察</string>
+    <string name="signal_extrema">最大值：%1$.3f　最小值：%2$.3f</string>
+    <string name="signal_mean_peak">均值：%1$.3f　峰峰值：%2$.3f</string>
+    <string name="signal_task">探究：保持采样点数不变，每次只改变一个参数。比较波形及测量值，再写出结论。</string>
+    <string name="lab_reset">重置实验</string>
+    <string name="lab_reflection_heading">5 · 实验反思</string>
+    <string name="signal_reflection">保持采样点数不变，先比较两种频率，再比较两种幅度。振荡快慢、峰峰值和均值各有什么变化？请说明相位对正弦信号的影响。</string>
+    <string name="parameter_value">%1$s：%2$s</string>
+
+    <!-- SamplingLabScreen and shared graph labels -->
+    <string name="sampling_intro">仅改变采样频率 Fs 来验证采样定理，比较满足采样条件、达到奈奎斯特临界值和发生混叠的三种情况。</string>
+    <string name="lab_parameters_heading">1 · 参数</string>
+    <string name="sampling_signal_frequency">信号频率：%1$d Hz</string>
+    <string name="sampling_sampling_frequency">采样频率：%1$d Hz</string>
+    <string name="sampling_visualization_heading">2 · 波形</string>
+    <string name="sampling_diagnosis_heading">3 · 实验结果分析</string>
+    <string name="sampling_no_alias">✓ 理论上无混叠，Fs / (2f) = %1$.2f</string>
+    <string name="sampling_alias_expected">⚠ 预计发生混叠，Fs / (2f) = %1$.2f</string>
+    <string name="sampling_nyquist_frequency">奈奎斯特频率：%1$.0f Hz</string>
+    <string name="sampling_nyquist_margin">奈奎斯特频率与信号频率之差：%1$.0f Hz</string>
+    <string name="sampling_observed_alias">观测到的混叠频率：%1$.0f Hz</string>
+    <string name="lab_task_heading">4 · 探究任务</string>
+    <string name="sampling_task">对 3 kHz 的信号，比较三种情况：Fs = 8 kHz（满足采样条件）、Fs = 6 kHz（临界）和 Fs = 4 kHz（混叠）。</string>
+    <string name="sampling_safe">无混叠</string>
+    <string name="sampling_boundary">临界</string>
+    <string name="sampling_aliasing">混叠</string>
+    <string name="sampling_question">当 Fs 从 2f 上方降到 2f 下方时，采样波形和观测频率如何变化？</string>
+    <string name="sampling_reflection">结合无混叠、临界和混叠三种情况说明奈奎斯特采样条件。为什么两个频率不同的模拟信号可能产生相同的采样序列？</string>
+    <string name="axis_sample_n">采样点 n</string>
+    <string name="axis_frequency_hz">频率（Hz）</string>
+    <string name="axis_magnitude">幅度</string>
+
+    <!-- ConvolutionLabScreen -->
+    <string name="convolution_intro">计算线性卷积，观察不同输出索引处的序列重叠情况，并手算验证一个输出样本。</string>
+    <string name="convolution_mode_heading">1 · 实验模式</string>
+    <string name="convolution_basic">基础</string>
+    <string name="convolution_smoothing">平滑</string>
+    <string name="convolution_task">任务：拖动滑块前先算出一个 y[n]，再把手算结果与程序结果比较。</string>
+    <string name="convolution_step_heading">2 · 卷积步骤</string>
+    <string name="convolution_index">输出索引 n = %1$d</string>
+    <string name="convolution_products">各项乘积：%1$s</string>
+    <string name="convolution_sum">乘积之和：%1$.2f</string>
+    <string name="convolution_start">从头开始</string>
+    <string name="convolution_next">下一步</string>
+    <string name="convolution_output_heading">3 · 卷积输出</string>
+    <string name="convolution_interpretation_heading">4 · 系统原理</string>
+    <string name="convolution_smoothing_effect">平滑核对相邻样本进行加权平均，从而减弱 x[n] 中的快速变化。</string>
+    <string name="convolution_basic_effect">将 h[n] 反转并平移后，与 x[n] 的重叠样本逐项相乘并求和，得到输出。</string>
+    <string name="convolution_comparison">当 n = %1$d 时，手算结果为 %2$.2f，程序计算的 y[%1$d] = %3$.2f。</string>
+    <string name="convolution_reflection">分别选择基础和平滑模式，手算验证一个输出样本。在选定的 n 处，哪些输入样本参与重叠？为什么平滑核能减弱快速变化？</string>
+
+    <!-- DftLabScreen -->
+    <string name="dft_intro">改变 DFT 点数 N，观察频率分辨率，再比较频率恰好落在 DFT 频点上和落在两个频点之间的两种正弦信号。</string>
+    <string name="dft_signal_frequency">信号频率：%1$.0f Hz</string>
+    <string name="dft_sampling_frequency">采样频率：%1$.0f Hz</string>
+    <string name="dft_length">DFT 点数 N = %1$d</string>
+    <string name="dft_time_heading">2 · 时域</string>
+    <string name="dft_frequency_heading">3 · 频域</string>
+    <string name="dft_resolution">频率分辨率：%1$.2f Hz（相邻频点间隔）</string>
+    <string name="dft_detected_peak">检测到的谱峰：%1$.2f Hz（频点索引 %2$d）</string>
+    <string name="dft_bin_aligned">✓ 输入频率恰好落在 DFT 频点上。</string>
+    <string name="dft_leakage_expected">⚠ 输入频率介于两个频点之间，预计会发生频谱泄漏。</string>
+    <string name="dft_peak_error">谱峰频率误差：%1$.2f Hz</string>
+    <string name="dft_task">固定 Fs，比较 N = 32、64、128 和 256。再固定 N = 64，比较 1000 Hz 和 1100 Hz 的输入信号。</string>
+    <string name="dft_between_bins">频点之间</string>
+    <string name="dft_question">为什么增大 N 能提高频率分辨率？为什么输入频率落在两个频点之间时，能量会分散到相邻频点？</string>
+    <string name="dft_reflection">先比较 N = 32 和 N = 128，再在 N = 64 时比较 1000 Hz 和 1100 Hz 的输入信号。结合图形说明频率分辨率、输入频率与 DFT 频点是否对齐，以及频谱泄漏。</string>
+
+    <!-- FilterLabScreen -->
+    <string name="filter_intro">设计有限冲激响应（FIR）低通滤波器，研究截止频率和滤波器长度对冲激响应及频率响应的影响。</string>
+    <string name="filter_parameters_heading">1 · 滤波器参数</string>
+    <string name="filter_cutoff">截止频率：%1$.2f × Fs</string>
+    <string name="filter_tap_count">抽头数：%1$d</string>
+    <string name="filter_compare_lengths">任务：保持截止频率不变，比较短滤波器和长滤波器。</string>
+    <string name="filter_impulse_heading">2 · 冲激响应</string>
+    <string name="filter_frequency_heading">3 · 频率响应</string>
+    <string name="filter_dc_gain">直流增益：%1$.3f</string>
+    <string name="filter_cutoff_magnitude">截止频率附近的幅值：%1$.3f</string>
+    <string name="filter_stop_magnitude">截止频率 + 0.20Fs 处的幅值：%1$.3f</string>
+    <string name="filter_longer">滤波器较长，预计过渡带更窄。</string>
+    <string name="filter_shorter">滤波器较短，预计过渡带更宽。</string>
+    <string name="filter_task">固定截止频率为 0.25Fs，比较 N = 11、41 和 61。再固定 N = 41，比较截止频率为 0.15Fs、0.25Fs 和 0.40Fs 的情况。</string>
+    <string name="filter_question">滤波器长度和截止频率如何影响过渡带宽度、振荡和衰减？</string>
+    <string name="filter_reflection">比较不同滤波器长度和截止频率下的结果，结合冲激响应和频率响应，说明滤波器长度、过渡带宽度与截止频率之间的关系。</string>
+
+    <!-- LabResearchPanel -->
+    <string name="reflection_response">反思问题</string>
+    <string name="reflection_your_answer">请输入答案</string>
+    <string name="reflection_ready">可以提交</string>
+    <string name="reflection_min_chars">请至少填写 20 个字符后再提交</string>
+    <string name="reflection_submitted">实验已提交 ✓</string>
+    <string name="reflection_submit">提交实验</string>
+    <string name="reflection_saved">实验记录已保存在本机，并标记为已完成。</string>
+    <string name="reflection_duration">实验用时：%1$d 分 %2$d 秒</string>
+    <string name="reflection_save_failed">无法保存实验记录，请再次点击“提交实验”。</string>
+
+    <!-- StudyScreen -->
+    <string name="study_pre_heading">1 · 前测（A 卷）</string>
+    <string name="study_activity_heading">2 · 学习活动</string>
+    <string name="study_post_heading">3 · 后测（B 卷）</string>
+    <string name="study_pre_description">开始实验前，请完成包含 12 道题的前测。</string>
+    <string name="study_activity_description">完成实验 01 至 05 后，请参加后测。</string>
+    <string name="study_post_description">完成实验后，请完成包含 12 道题的后测。</string>
+    <string name="study_parallel_tests">前测和后测使用不同题目，考查相同的数字信号处理概念。</string>
+    <string name="study_path_heading">学习路径</string>
+    <string name="study_path_signals">01　离散时间信号</string>
+    <string name="study_path_sampling">02　采样与混叠</string>
+    <string name="study_path_convolution">03　离散卷积</string>
+    <string name="study_path_dft">04　离散傅里叶变换</string>
+    <string name="study_path_filter">05　FIR 低通滤波</string>
+    <string name="study_path_completed">已完成实验：%1$d / %2$d</string>
+    <string name="study_path_requirement">请完成五项实验并提交反思答案，再参加后测（B 卷）。</string>
+    <string name="study_start_post">开始后测（B 卷）</string>
+    <string name="study_post_locked">提交全部五项实验后，即可开始后测（B 卷）。</string>
+    <string name="study_post_submitted">✓ 后测已提交</string>
+    <string name="study_post_score">得分：%1$d / %2$d</string>
+    <string name="study_gain_value">归一化学习增益 ⟨g⟩：%1$.3f</string>
+    <string name="study_post_saved">后测成绩已保存，可在“研究”页查看。</string>
+    <string name="study_question_number">第 %1$d 题</string>
+    <string name="study_answered">已答：%1$d / %2$d</string>
+    <string name="study_submit_pre">提交前测（A 卷）</string>
+    <string name="study_submit_post">提交后测（B 卷）</string>
+    <string name="study_all_required">请答完全部 %1$d 道题后再提交。</string>
+    <string name="study_pre_save_failed">⚠ 无法保存前测成绩，请再次提交。</string>
+    <string name="study_post_save_failed">⚠ 无法保存后测成绩，请再次提交。</string>
+
+    <!-- ResearchDashboard -->
+    <string name="research_export_cancelled">已取消导出。</string>
+    <string name="research_export_success">研究数据已导出为 CSV 文件。</string>
+    <string name="research_export_failed">无法导出 CSV 文件，请重试。</string>
+    <string name="research_intro">本机学习测评概览</string>
+    <string name="research_assessment">测评成绩</string>
+    <string name="research_pre_test">前测</string>
+    <string name="research_post_test">后测</string>
+    <string name="research_missing">暂无记录</string>
+    <string name="research_gain_label">归一化学习增益 ⟨g⟩</string>
+    <string name="research_gain_requirement">提交前测和后测后，即可计算归一化学习增益。</string>
+    <string name="research_activity">实验进度</string>
+    <string name="research_lab_count">已完成实验：%1$d / 5</string>
+    <string name="research_lab_duration">\u0020· %1$d 分 %2$d 秒</string>
+    <string name="research_lab_status">实验 %1$d：%2$s%3$s</string>
+    <string name="research_event_count">记录数：%1$d</string>
+    <string name="research_test_records">前测记录：%1$s　后测记录：%2$s</string>
+    <string name="research_local_data">导出前，研究数据仅保存在此设备上。</string>
+    <string name="research_refresh">刷新数据</string>
+    <string name="research_export_heading">导出带编号的研究数据</string>
+    <string name="research_code_instructions">请输入参与者编号，例如 S023。请勿输入学生姓名或学号。</string>
+    <string name="research_participant_code">参与者编号</string>
+    <string name="research_code_ready">编号格式正确</string>
+    <string name="research_code_format">请输入 2–20 个字符，可使用英文字母、数字、下划线或连字符。</string>
+    <string name="research_export_csv">导出研究数据（CSV）</string>
+    <string name="research_note_heading">导出说明</string>
+    <string name="research_export_contents">导出文件包含参与者编号、测评成绩、实验完成情况、实验用时及每项实验最近提交的反思。</string>
 </resources>

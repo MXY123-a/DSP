@@ -21,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 import java.util.Locale
 
 @Composable
@@ -56,7 +58,7 @@ fun ResearchDashboard() {
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri ->
         if (uri == null) {
-            exportStatus = "Export cancelled."
+            exportStatus = context.getString(R.string.research_export_cancelled)
         } else {
             val success = runCatching {
                 val stream = context.contentResolver.openOutputStream(uri)
@@ -65,7 +67,9 @@ fun ResearchDashboard() {
                     writer.write(pendingCsv)
                 }
             }.isSuccess
-            exportStatus = if (success) "Research CSV exported successfully." else "Unable to export CSV. Please try again."
+            exportStatus = context.getString(
+                if (success) R.string.research_export_success else R.string.research_export_failed
+            )
         }
     }
 
@@ -73,54 +77,59 @@ fun ResearchDashboard() {
         Modifier.padding(horizontal = 16.dp, vertical = 12.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("Research", style = MaterialTheme.typography.headlineSmall)
-        Text("Local learning-study summary", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.nav_research), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.research_intro), style = MaterialTheme.typography.bodyMedium)
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Assessment", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.research_assessment), style = MaterialTheme.typography.titleMedium)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Pre-test")
-                    Text(pre?.let { "$it / $maxScore" } ?: "Not recorded")
+                    Text(stringResource(R.string.research_pre_test))
+                    Text(pre?.let { "$it / $maxScore" } ?: stringResource(R.string.research_missing))
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Post-test")
-                    Text(post?.let { "$it / $maxScore" } ?: "Not recorded")
+                    Text(stringResource(R.string.research_post_test))
+                    Text(post?.let { "$it / $maxScore" } ?: stringResource(R.string.research_missing))
                 }
                 if (pre != null && post != null) {
                     val max = maxScore.toDouble()
                     val gain = if (max - pre > 0) (post - pre) / (max - pre) else 0.0
-                    Text("Normalized learning gain <g>", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.research_gain_label), style = MaterialTheme.typography.labelLarge)
                     Text("${"%.3f".format(gain)}", style = MaterialTheme.typography.headlineMedium)
                 } else {
-                    Text("Submit both assessments to calculate <g>.")
+                    Text(stringResource(R.string.research_gain_requirement))
                 }
             }
         }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text("Activity", style = MaterialTheme.typography.titleMedium)
-                Text("Labs completed: $labCount / 5")
+                Text(stringResource(R.string.research_activity), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.research_lab_count, labCount))
                 labIds.forEachIndexed { index, id ->
                     val duration = latestLabRecords[id]?.parameters?.get("durationSeconds")?.toLongOrNull()
-                    val durationText = duration?.let { " · ${it / 60} min ${it % 60} s" } ?: ""
-                    Text("Lab ${index + 1}: ${if (completedLabs[id] == true) "✓" else "—"}$durationText")
+                    val durationText = if (duration == null) "" else stringResource(
+                        R.string.research_lab_duration, duration / 60, duration % 60
+                    )
+                    val completionMark = if (completedLabs[id] == true) "✓" else "—"
+                    Text(stringResource(R.string.research_lab_status, index + 1, completionMark, durationText))
                 }
-                Text("Recorded events: ${records.size}")
-                Text("Pre-test record: ${if (preRecord != null || pre != null) "✓" else "—"}    Post-test record: ${if (postRecord != null || post != null) "✓" else "—"}")
-                Text("Data remain on this device until you export a coded research file.")
+                Text(stringResource(R.string.research_event_count, records.size))
+                val preMark = if (preRecord != null || pre != null) "✓" else "—"
+                val postMark = if (postRecord != null || post != null) "✓" else "—"
+                Text(stringResource(R.string.research_test_records, preMark, postMark))
+                Text(stringResource(R.string.research_local_data))
             }
         }
 
         Button(onClick = { refreshKey++ }, modifier = Modifier.fillMaxWidth()) {
-            Text("Refresh data")
+            Text(stringResource(R.string.research_refresh))
         }
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Coded research export", style = MaterialTheme.typography.titleMedium)
-                Text("Enter a study code such as S023. Do not enter a student name or ID number.")
+                Text(stringResource(R.string.research_export_heading), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.research_code_instructions))
                 OutlinedTextField(
                     value = participantCode,
                     onValueChange = {
@@ -129,9 +138,9 @@ fun ResearchDashboard() {
                     },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text("Participant code") }
+                    label = { Text(stringResource(R.string.research_participant_code)) }
                 )
-                Text(if (participantReady) "Code ready" else "Use 2–20 letters, numbers, _ or -")
+                Text(if (participantReady) stringResource(R.string.research_code_ready) else stringResource(R.string.research_code_format))
                 Button(
                     onClick = {
                         val code = participantCode.trim()
@@ -150,7 +159,7 @@ fun ResearchDashboard() {
                     enabled = participantReady,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Export Research CSV")
+                    Text(stringResource(R.string.research_export_csv))
                 }
                 if (exportStatus.isNotBlank()) Text(exportStatus)
             }
@@ -158,8 +167,8 @@ fun ResearchDashboard() {
 
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(14.dp)) {
-                Text("Research note", style = MaterialTheme.typography.titleMedium)
-                Text("The exported file contains the study participant code, assessment scores, completion status, time on task, and the latest reflection from each lab.")
+                Text(stringResource(R.string.research_note_heading), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.research_export_contents))
             }
         }
     }

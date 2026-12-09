@@ -1,12 +1,15 @@
 package com.zichun2000.dsplab
 
 import android.os.Bundle
+import androidx.annotation.StringRes
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,12 +76,16 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Section { HOME, LABS, STUDY, RESEARCH }
-private enum class Lab(val number: String, val title: String, val description: String) {
-    SIGNAL("01", "Discrete-Time Signals", "Generate and analyze basic discrete signals."),
-    SAMPLING("02", "Sampling & Aliasing", "Explore sampling rate and aliasing."),
-    CONVOLUTION("03", "Discrete Convolution", "Understand convolution through interactive examples."),
-    DFT("04", "DFT & Frequency Spectrum", "Observe the transition from time to frequency domain."),
-    FILTER("05", "FIR Low-Pass Filter", "Explore FIR filtering and frequency response.")
+private enum class Lab(
+    val number: String,
+    @StringRes val title: Int,
+    @StringRes val description: Int
+) {
+    SIGNAL("01", R.string.lab_signals, R.string.lab_signals_description),
+    SAMPLING("02", R.string.lab_sampling, R.string.lab_sampling_description),
+    CONVOLUTION("03", R.string.lab_convolution, R.string.lab_convolution_description),
+    DFT("04", R.string.lab_dft, R.string.lab_dft_description),
+    FILTER("05", R.string.lab_filter, R.string.lab_filter_description)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,12 +97,20 @@ private fun DspLabApp() {
     Scaffold(
         topBar = {
             // Default TopAppBar insets now handle the status bar directly.
-            if (showLab) {
+            val lab = selectedLab
+            if (lab != null) {
                 TopAppBar(
-                    title = { Text("Lab ${selectedLab!!.number} · ${selectedLab!!.title}") },
+                    title = {
+                        Text(
+                            text = stringResource(
+                                R.string.lab_toolbar_title, lab.number, stringResource(lab.title)
+                            ),
+                            maxLines = 2
+                        )
+                    },
                     navigationIcon = {
                         IconButton(onClick = { selectedLab = null }) {
-                            Icon(Icons.Default.ArrowBack, "Back")
+                            Icon(Icons.Default.ArrowBack, stringResource(R.string.nav_back))
                         }
                     }
                 )
@@ -110,12 +125,36 @@ private fun DspLabApp() {
                 )
             }
         },
-        bottomBar = { if (!showLab) NavigationBar(Modifier.navigationBarsPadding()) {
-            NavigationBarItem(selected = section == Section.HOME, onClick = { section = Section.HOME }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Home") })
-            NavigationBarItem(selected = section == Section.LABS, onClick = { section = Section.LABS }, icon = { Icon(Icons.Default.List, null) }, label = { Text("Labs") })
-            NavigationBarItem(selected = section == Section.STUDY, onClick = { section = Section.STUDY }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Study") })
-            NavigationBarItem(selected = section == Section.RESEARCH, onClick = { section = Section.RESEARCH }, icon = { Icon(Icons.Default.List, null) }, label = { Text("Research") })
-        }}
+        bottomBar = {
+            if (!showLab) {
+                NavigationBar(Modifier.navigationBarsPadding()) {
+                    NavigationBarItem(
+                        selected = section == Section.HOME,
+                        onClick = { section = Section.HOME },
+                        icon = { Icon(Icons.Default.Home, null) },
+                        label = { Text(stringResource(R.string.nav_home)) }
+                    )
+                    NavigationBarItem(
+                        selected = section == Section.LABS,
+                        onClick = { section = Section.LABS },
+                        icon = { Icon(Icons.Default.List, null) },
+                        label = { Text(stringResource(R.string.nav_labs)) }
+                    )
+                    NavigationBarItem(
+                        selected = section == Section.STUDY,
+                        onClick = { section = Section.STUDY },
+                        icon = { Icon(Icons.Default.Home, null) },
+                        label = { Text(stringResource(R.string.nav_study)) }
+                    )
+                    NavigationBarItem(
+                        selected = section == Section.RESEARCH,
+                        onClick = { section = Section.RESEARCH },
+                        icon = { Icon(Icons.Default.List, null) },
+                        label = { Text(stringResource(R.string.nav_research)) }
+                    )
+                }
+            }
+        }
     ) { innerPadding ->
         Column(Modifier.fillMaxSize().padding(innerPadding)) {
             if (selectedLab != null) when (selectedLab!!) {
@@ -137,23 +176,50 @@ private fun DspLabApp() {
 @Composable
 private fun HomeScreen(onLabs: () -> Unit, onStudy: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Digital Signal Processing", style = MaterialTheme.typography.headlineMedium)
-        Text("Interactive Android experiments for learning DSP concepts through visualization and parameter manipulation.", style = MaterialTheme.typography.bodyLarge)
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Text("5 interactive laboratories", style = MaterialTheme.typography.titleLarge); Text("Signals → Sampling → Convolution → DFT → FIR Filter"); Button(onClick = onLabs, modifier = Modifier.fillMaxWidth()) { Text("Explore Labs") } }}
-        Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Text("Learning Study", style = MaterialTheme.typography.titleLarge); Text("Complete a pre-test, learning activities, and post-test to estimate learning gain."); OutlinedButton(onClick = onStudy, modifier = Modifier.fillMaxWidth()) { Text("Start Study") } }}
-        Text("Designed as a lightweight teaching-research prototype.", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.home_heading), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.home_intro), style = MaterialTheme.typography.bodyLarge)
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.home_lab_count), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.home_lab_path))
+                Button(onClick = onLabs, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.home_explore_labs))
+                }
+            }
+        }
+        Card(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.study_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.home_study_description))
+                OutlinedButton(onClick = onStudy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.home_start_study))
+                }
+            }
+        }
+        Text(stringResource(R.string.home_note), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
 private fun LabsScreen(onSelect: (Lab) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("DSP Laboratories", style = MaterialTheme.typography.headlineSmall)
-        Text("Choose an experiment. Each lab is optimized for portrait-phone use.")
-        Lab.entries.forEach { lab -> Card(onClick = { onSelect(lab) }, modifier = Modifier.fillMaxWidth()) { Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { Text(lab.number, style = MaterialTheme.typography.titleLarge); Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { Text(lab.title, style = MaterialTheme.typography.titleMedium); Text(lab.description, style = MaterialTheme.typography.bodyMedium) } }} }
+        Text(stringResource(R.string.labs_heading), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.labs_intro))
+        Lab.entries.forEach { lab ->
+            Card(onClick = { onSelect(lab) }, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(lab.number, style = MaterialTheme.typography.titleLarge)
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(lab.title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(lab.description), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SignalLabScreen() {
     var typeIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -170,21 +236,111 @@ private fun SignalLabScreen() {
     val minValue = values.minOrNull() ?: 0.0
     val peakToPeak = maxValue - minValue
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Discrete-Time Signals", style = MaterialTheme.typography.headlineSmall)
-        Text("Generate a signal, measure its basic properties, and investigate how amplitude, frequency, phase, and decay affect a discrete sequence.", style = MaterialTheme.typography.bodyMedium)
-        ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { Text("1 · Signal type", style = MaterialTheme.typography.titleMedium); Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { SignalType.entries.forEachIndexed { index, signalType -> FilterChip(selected = index == typeIndex, onClick = { typeIndex = index }, label = { Text(signalType.displayName) }) } } }}
-        ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) { Text("2 · Parameters", style = MaterialTheme.typography.titleMedium); ParameterSlider("Amplitude", amplitude, 0.1f..2f, "%.2f") { amplitude = it }; if (type == SignalType.SINE) { ParameterSlider("Frequency", frequency, 0.25f..12f, "%.2f") { frequency = it }; ParameterSlider("Phase", phaseDegrees, 0f..360f, "%.0f°") { phaseDegrees = it } }; if (type == SignalType.EXPONENTIAL) ParameterSlider("Decay", decay, 0.01f..0.20f, "%.2f") { decay = it }; Text("Samples  $sampleCount"); Slider(value = sampleCount.toFloat(), onValueChange = { sampleCount = it.toInt().coerceIn(16, 64) }, valueRange = 16f..64f, steps = 11) }}
-        ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Text("3 · Visualization", style = MaterialTheme.typography.titleMedium); SignalPlot(values, Modifier.fillMaxWidth().height(220.dp)); Text("Samples shown: $sampleCount") }}
-        ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("4 · Quantitative observation", style = MaterialTheme.typography.titleMedium)
-            Text("Maximum: ${"%.3f".format(maxValue)}   Minimum: ${"%.3f".format(minValue)}")
-            Text("Mean: ${"%.3f".format(mean)}   Peak-to-peak: ${"%.3f".format(peakToPeak)}")
-            Text("Investigation: keep samples fixed, then change only one parameter. Compare the waveform and these measurements before writing your conclusion.")
-            Button(onClick = { amplitude = 1f; frequency = 2f; phaseDegrees = 0f; decay = 0.06f; sampleCount = 32 }) { Text("Reset experiment") }
-        }}
-        ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { Text("5 · Reflection", style = MaterialTheme.typography.titleMedium); LabResearchPanel("LAB01_SIGNALS", "Investigation: compare two frequencies with the same sample count. Then compare two amplitudes. What changes in oscillation rate, peak-to-peak value, and mean? Explain the effect of phase for a sinusoid.", mapOf("signalType" to type.displayName, "amplitude" to "%.2f".format(amplitude), "frequency" to "%.2f".format(frequency), "phaseDegrees" to "%.0f".format(phaseDegrees), "samples" to sampleCount.toString(), "mean" to "%.3f".format(mean), "peakToPeak" to "%.3f".format(peakToPeak))) }}
+        Text(stringResource(R.string.lab_signals), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.signal_intro), style = MaterialTheme.typography.bodyMedium)
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.signal_type_heading), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SignalType.entries.forEachIndexed { index, signalType ->
+                        FilterChip(
+                            selected = index == typeIndex,
+                            onClick = { typeIndex = index },
+                            label = { Text(stringResource(signalTypeLabel(signalType))) }
+                        )
+                    }
+                }
+            }
+        }
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.signal_parameters_heading), style = MaterialTheme.typography.titleMedium)
+                ParameterSlider(stringResource(R.string.label_amplitude), amplitude, 0.1f..2f, "%.2f") {
+                    amplitude = it
+                }
+                if (type == SignalType.SINE) {
+                    ParameterSlider(stringResource(R.string.label_frequency), frequency, 0.25f..12f, "%.2f") {
+                        frequency = it
+                    }
+                    ParameterSlider(stringResource(R.string.label_phase), phaseDegrees, 0f..360f, "%.0f°") {
+                        phaseDegrees = it
+                    }
+                }
+                if (type == SignalType.EXPONENTIAL) {
+                    ParameterSlider(stringResource(R.string.label_decay), decay, 0.01f..0.20f, "%.2f") {
+                        decay = it
+                    }
+                }
+                Text(stringResource(R.string.label_sample_count, sampleCount))
+                Slider(
+                    value = sampleCount.toFloat(),
+                    onValueChange = { sampleCount = it.toInt().coerceIn(16, 64) },
+                    valueRange = 16f..64f,
+                    steps = 11
+                )
+            }
+        }
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.signal_visualization_heading), style = MaterialTheme.typography.titleMedium)
+                SignalPlot(values, Modifier.fillMaxWidth().height(220.dp))
+                Text(stringResource(R.string.signal_samples_shown, sampleCount))
+            }
+        }
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.signal_observation_heading), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.signal_extrema, maxValue, minValue))
+                Text(stringResource(R.string.signal_mean_peak, mean, peakToPeak))
+                Text(stringResource(R.string.signal_task))
+                Button(
+                    onClick = {
+                        amplitude = 1f
+                        frequency = 2f
+                        phaseDegrees = 0f
+                        decay = 0.06f
+                        sampleCount = 32
+                    }
+                ) { Text(stringResource(R.string.lab_reset)) }
+            }
+        }
+        ElevatedCard(Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.lab_reflection_heading), style = MaterialTheme.typography.titleMedium)
+                LabResearchPanel(
+                    labId = "LAB01_SIGNALS",
+                    question = stringResource(R.string.signal_reflection),
+                    parameters = mapOf(
+                        "signalType" to type.displayName,
+                        "amplitude" to "%.2f".format(amplitude),
+                        "frequency" to "%.2f".format(frequency),
+                        "phaseDegrees" to "%.0f".format(phaseDegrees),
+                        "samples" to sampleCount.toString(),
+                        "mean" to "%.3f".format(mean),
+                        "peakToPeak" to "%.3f".format(peakToPeak)
+                    )
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun ParameterSlider(label: String, value: Float, range: ClosedFloatingPointRange<Float>, format: String, onValueChange: (Float) -> Unit) { Text("$label  ${format.format(value)}"); Slider(value = value, onValueChange = onValueChange, valueRange = range) }
+private fun ParameterSlider(
+    label: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    format: String,
+    onValueChange: (Float) -> Unit
+) {
+    Text(stringResource(R.string.parameter_value, label, format.format(value)))
+    Slider(value = value, onValueChange = onValueChange, valueRange = range)
+}
+
+@StringRes
+private fun signalTypeLabel(type: SignalType): Int = when (type) {
+    SignalType.SINE -> R.string.signal_sine
+    SignalType.IMPULSE -> R.string.signal_impulse
+    SignalType.STEP -> R.string.signal_step
+    SignalType.EXPONENTIAL -> R.string.signal_exponential
+}

@@ -10,12 +10,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 
 @Composable
 fun LabResearchPanel(
@@ -37,7 +39,7 @@ fun LabResearchPanel(
         Modifier.fillMaxWidth().padding(top = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text("Reflection response")
+        Text(stringResource(R.string.reflection_response))
         Text(question)
         OutlinedTextField(
             value = response,
@@ -49,9 +51,9 @@ fun LabResearchPanel(
             },
             modifier = Modifier.fillMaxWidth(),
             minLines = 3,
-            label = { Text("Your answer") },
+            label = { Text(stringResource(R.string.reflection_your_answer)) },
             supportingText = {
-                Text(if (reflectionReady) "Ready to submit" else "Write at least 20 characters before submitting")
+                Text(if (reflectionReady) stringResource(R.string.reflection_ready) else stringResource(R.string.reflection_min_chars))
             }
         )
         Button(
@@ -75,13 +77,13 @@ fun LabResearchPanel(
             },
             enabled = reflectionReady,
             modifier = Modifier.fillMaxWidth()
-        ) { Text(if (submitted) "Experiment submitted ✓" else "Submit Experiment") }
+        ) { Text(if (submitted) stringResource(R.string.reflection_submitted) else stringResource(R.string.reflection_submit)) }
         if (submitted) {
-            Text("Saved locally and marked complete for the teaching-research record.")
+            Text(stringResource(R.string.reflection_saved))
             submittedDurationSeconds?.let { seconds ->
-                Text("Time on task recorded: ${seconds / 60} min ${seconds % 60} s")
+                Text(stringResource(R.string.reflection_duration, seconds / 60, seconds % 60))
             }
         }
-        if (saveFailed) Text("Unable to save this experiment. Please tap Submit Experiment again.")
+        if (saveFailed) Text(stringResource(R.string.reflection_save_failed))
     }
 }

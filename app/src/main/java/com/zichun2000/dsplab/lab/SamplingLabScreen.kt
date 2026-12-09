@@ -27,7 +27,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zichun2000.dsplab.R
 import com.zichun2000.dsplab.dsp.sampleSineSignal
 import com.zichun2000.dsplab.dsp.satisfiesNyquist
 import kotlin.math.PI
@@ -43,48 +45,50 @@ fun SamplingLabScreen() {
     val ratio = samplingFrequency / (2f * signalFrequency)
     val marginHz = samplingFrequency / 2f - signalFrequency
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Sampling & Aliasing", style = MaterialTheme.typography.headlineSmall)
-        Text("Verify the sampling theorem experimentally by changing only Fs, then compare safe sampling, the Nyquist boundary, and aliasing.", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.lab_sampling), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.sampling_intro), style = MaterialTheme.typography.bodyMedium)
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text("1 · Parameters", style = MaterialTheme.typography.titleMedium)
-            Text("Signal frequency  ${signalFrequency.toInt()} Hz")
+            Text(stringResource(R.string.lab_parameters_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sampling_signal_frequency, signalFrequency.toInt()))
             Slider(signalFrequency, { signalFrequency = it }, valueRange = 500f..5000f)
-            Text("Sampling frequency  ${samplingFrequency.toInt()} Hz")
+            Text(stringResource(R.string.sampling_sampling_frequency, samplingFrequency.toInt()))
             Slider(samplingFrequency, { samplingFrequency = it }, valueRange = 2000f..16000f)
-            Text("Samples  $sampleCount")
+            Text(stringResource(R.string.label_sample_count, sampleCount))
             Slider(sampleCount.toFloat(), { sampleCount = it.toInt().coerceIn(16, 64) }, valueRange = 16f..64f, steps = 11)
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("2 · Visualization", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sampling_visualization_heading), style = MaterialTheme.typography.titleMedium)
             SamplingPlot(result.values, signalFrequency.toDouble(), samplingFrequency.toDouble(), Modifier.fillMaxWidth().height(220.dp))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("3 · Experimental diagnosis", style = MaterialTheme.typography.titleMedium)
-            Text(if (nyquistOk) "✓ No theoretical aliasing: Fs / (2f) = ${"%.2f".format(ratio)}" else "⚠ Aliasing expected: Fs / (2f) = ${"%.2f".format(ratio)}", style = MaterialTheme.typography.titleSmall)
-            Text("Nyquist frequency: ${"%.0f".format(samplingFrequency / 2f)} Hz")
-            Text("Distance from signal to Nyquist frequency: ${"%.0f".format(marginHz)} Hz")
-            Text("Observed alias frequency: ${"%.0f".format(result.aliasedFrequencyHz)} Hz")
+            Text(stringResource(R.string.sampling_diagnosis_heading), style = MaterialTheme.typography.titleMedium)
+            Text(if (nyquistOk) stringResource(R.string.sampling_no_alias, ratio) else stringResource(R.string.sampling_alias_expected, ratio), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.sampling_nyquist_frequency, samplingFrequency / 2f))
+            Text(stringResource(R.string.sampling_nyquist_margin, marginHz))
+            Text(stringResource(R.string.sampling_observed_alias, result.aliasedFrequencyHz))
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("4 · Investigation task", style = MaterialTheme.typography.titleMedium)
-            Text("For a 3 kHz signal, compare three cases: Fs = 8 kHz (safe), Fs = 6 kHz (boundary), and Fs = 4 kHz (aliasing).")
+            Text(stringResource(R.string.lab_task_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.sampling_task))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 8000f }) { Text("Safe") }
-                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 6000f }) { Text("Boundary") }
-                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 4000f }) { Text("Aliasing") }
+                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 8000f }) { Text(stringResource(R.string.sampling_safe)) }
+                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 6000f }) { Text(stringResource(R.string.sampling_boundary)) }
+                Button(onClick = { signalFrequency = 3000f; samplingFrequency = 4000f }) { Text(stringResource(R.string.sampling_aliasing)) }
             }
-            Text("Question: what changes in the sampled waveform and observed frequency as Fs crosses 2f?", style = MaterialTheme.typography.bodyMedium)
-            Button(onClick = { signalFrequency = 3000f; samplingFrequency = 8000f; sampleCount = 32 }) { Text("Reset experiment") }
+            Text(stringResource(R.string.sampling_question), style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = { signalFrequency = 3000f; samplingFrequency = 8000f; sampleCount = 32 }) { Text(stringResource(R.string.lab_reset)) }
         }}
         ElevatedCard(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("5 · Reflection", style = MaterialTheme.typography.titleMedium)
-            LabResearchPanel("LAB02_SAMPLING", "Use the Safe, Boundary, and Aliasing cases to explain the Nyquist criterion. Why can two different analog frequencies produce the same sampled sequence?", mapOf("signalFrequencyHz" to signalFrequency.toInt().toString(), "samplingFrequencyHz" to samplingFrequency.toInt().toString(), "nyquistRatio" to "%.2f".format(ratio), "aliasFrequencyHz" to "%.0f".format(result.aliasedFrequencyHz)))
+            Text(stringResource(R.string.lab_reflection_heading), style = MaterialTheme.typography.titleMedium)
+            LabResearchPanel("LAB02_SAMPLING", stringResource(R.string.sampling_reflection), mapOf("signalFrequencyHz" to signalFrequency.toInt().toString(), "samplingFrequencyHz" to samplingFrequency.toInt().toString(), "nyquistRatio" to "%.2f".format(ratio), "aliasFrequencyHz" to "%.0f".format(result.aliasedFrequencyHz)))
         }}
     }
 }
 
 @Composable
 private fun SamplingPlot(values: List<Double>, signalFrequencyHz: Double, samplingFrequencyHz: Double, modifier: Modifier) {
+    val amplitudeLabel = stringResource(R.string.label_amplitude)
+    val sampleLabel = stringResource(R.string.axis_sample_n)
     Canvas(modifier.padding(vertical = 8.dp)) {
         if (values.isEmpty()) return@Canvas
         val left = 62f
@@ -117,10 +121,10 @@ private fun SamplingPlot(values: List<Double>, signalFrequencyHz: Double, sampli
             drawContext.canvas.nativeCanvas.drawText(if (value == 0f) "0" else "%.1f".format(value), 10f, y + 7f, smallTextPaint)
         }
 
-        drawContext.canvas.nativeCanvas.drawText("Sample n", right - 74f, bottom + 34f, textPaint)
+        drawContext.canvas.nativeCanvas.drawText(sampleLabel, right - textPaint.measureText(sampleLabel), bottom + 34f, textPaint)
         drawContext.canvas.nativeCanvas.save()
         drawContext.canvas.nativeCanvas.rotate(-90f, 18f, centerY)
-        drawContext.canvas.nativeCanvas.drawText("Amplitude", 18f, centerY, textPaint)
+        drawContext.canvas.nativeCanvas.drawText(amplitudeLabel, 18f, centerY, textPaint)
         drawContext.canvas.nativeCanvas.restore()
 
         val path = Path()

@@ -7,10 +7,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.res.stringResource
+import com.zichun2000.dsplab.R
 import kotlin.math.abs
 
 @Composable
 fun SignalPlot(values: List<Double>, modifier: Modifier = Modifier) {
+    val amplitudeLabel = stringResource(R.string.label_amplitude)
     Canvas(modifier) {
         if (values.isEmpty()) return@Canvas
 
@@ -55,7 +58,7 @@ fun SignalPlot(values: List<Double>, modifier: Modifier = Modifier) {
         drawContext.canvas.nativeCanvas.drawText("n", right - 4f, bottom + 34f, textPaint)
         drawContext.canvas.nativeCanvas.save()
         drawContext.canvas.nativeCanvas.rotate(-90f, 18f, center)
-        drawContext.canvas.nativeCanvas.drawText("Amplitude", 18f, center, textPaint)
+        drawContext.canvas.nativeCanvas.drawText(amplitudeLabel, 18f, center, textPaint)
         drawContext.canvas.nativeCanvas.restore()
 
         // Discrete-time samples.

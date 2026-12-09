@@ -21,23 +21,23 @@ object LearningAssessment {
         // Lab 01 · Discrete-time signals (2)
         AssessmentItem(
             "pre_signal_frequency",
-            "For a discrete sinusoid with the same sample count, what is the main effect of increasing its frequency parameter?",
+            "对于离散正弦信号，在采样点数相同的情况下，提高频率参数主要会带来什么变化？",
             listOf(
-                "The peak amplitude must increase",
-                "More oscillations appear across the displayed samples",
-                "The mean must become positive",
-                "The sequence becomes an exponential"
+                "峰值幅度一定增大",
+                "显示的采样点中可以看到更多次振荡",
+                "均值一定变为正数",
+                "序列变成指数序列"
             ),
             1
         ),
         AssessmentItem(
             "pre_signal_amplitude",
-            "If the amplitude of a sinusoid is doubled while frequency and phase remain unchanged, what happens to its peak-to-peak value?",
+            "如果正弦信号的幅度增至原来的两倍，频率和相位保持不变，其峰峰值如何变化？",
             listOf(
-                "It is halved",
-                "It is unchanged",
-                "It doubles",
-                "It becomes zero"
+                "减半",
+                "保持不变",
+                "增至原来的两倍",
+                "变为零"
             ),
             2
         ),
@@ -45,7 +45,7 @@ object LearningAssessment {
         // Lab 02 · Sampling and aliasing (3)
         AssessmentItem(
             "pre_sampling_nyquist",
-            "A band-limited signal contains no frequency above 3 kHz. Which sampling rate is safely above the Nyquist boundary?",
+            "某带限信号的最高频率为 3 kHz。下列哪个采样频率高于奈奎斯特采样率？",
             listOf(
                 "3 kHz",
                 "5 kHz",
@@ -56,7 +56,7 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "pre_sampling_alias_frequency",
-            "A 3 kHz sinusoid is sampled at 4 kHz. What alias frequency is observed in the sampled sequence?",
+            "以 4 kHz 的采样频率对 3 kHz 的正弦信号采样，采样序列中观测到的混叠频率是多少？",
             listOf(
                 "1 kHz",
                 "0.5 kHz",
@@ -67,12 +67,12 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "pre_sampling_below_nyquist",
-            "What is the most likely consequence when the sampling frequency is reduced below twice the signal frequency?",
+            "当采样频率降到信号频率的两倍以下时，最可能出现什么情况？",
             listOf(
-                "The original analog frequency is always recovered exactly",
-                "Aliasing may make the signal appear at a different frequency",
-                "Only the signal amplitude changes",
-                "The number of DFT bins automatically doubles"
+                "总能准确恢复原始模拟信号的频率",
+                "混叠可能使观测到的频率与原始频率不同",
+                "只有信号幅度发生变化",
+                "DFT 频点数自动加倍"
             ),
             1
         ),
@@ -80,7 +80,7 @@ object LearningAssessment {
         // Lab 03 · Discrete convolution (2)
         AssessmentItem(
             "pre_convolution_length",
-            "Two finite sequences contain 5 and 2 samples. How many samples are in their linear convolution?",
+            "两个有限长序列分别包含 5 个和 2 个采样点。它们的线性卷积包含多少个采样点？",
             listOf(
                 "5",
                 "7",
@@ -91,12 +91,12 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "pre_convolution_meaning",
-            "Which expression best describes one sample of the discrete convolution y[n]?",
+            "下列哪一项正确描述了离散卷积的一个输出样本 y[n]？",
             listOf(
-                "The difference between the maximum values of x and h",
-                "The average of all samples in x only",
-                "The DFT magnitude of h",
-                "A sum of products between x[k] and a shifted version of h[n-k]"
+                "x 和 h 各自最大值的差",
+                "仅对 x 的所有样本取平均",
+                "h 的 DFT 幅值",
+                "将 x[k] 与 h[n−k] 对应的样本逐项相乘再求和"
             ),
             3
         ),
@@ -104,7 +104,7 @@ object LearningAssessment {
         // Lab 04 · DFT and spectrum (3)
         AssessmentItem(
             "pre_dft_bin_spacing",
-            "Samples are taken at Fs = 8 kHz and an N = 64 point DFT is used. What is the frequency-bin spacing?",
+            "以 Fs = 8 kHz 采样，并进行 N = 64 点 DFT。相邻频点之间的间隔是多少？",
             listOf(
                 "125 Hz",
                 "64 Hz",
@@ -115,23 +115,23 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "pre_dft_resolution",
-            "With Fs unchanged, the number of acquired samples N is increased from 64 to 128. What happens to the DFT bin spacing?",
+            "保持 Fs 不变，将采样点数 N 从 64 增加到 128。DFT 的频点间隔如何变化？",
             listOf(
-                "It doubles",
-                "It is halved",
-                "It remains unchanged",
-                "It becomes equal to N"
+                "增至原来的两倍",
+                "减半",
+                "保持不变",
+                "变为 N"
             ),
             1
         ),
         AssessmentItem(
             "pre_dft_leakage",
-            "A sinusoid lies between two DFT-bin frequencies. Which spectrum is most likely for the finite record used in this lab?",
+            "正弦信号的频率介于两个 DFT 频点之间。对于本实验中的有限长序列，最可能出现哪种频谱？",
             listOf(
-                "All spectral energy must remain at exactly one bin",
-                "The sampling frequency becomes zero",
-                "Energy appears across several neighboring bins rather than only one bin",
-                "The time-domain amplitude becomes zero"
+                "频谱能量一定全部集中在一个频点上",
+                "采样频率变为零",
+                "能量分散到多个相邻频点",
+                "时域幅度变为零"
             ),
             2
         ),
@@ -139,7 +139,7 @@ object LearningAssessment {
         // Lab 05 · FIR low-pass filtering (2)
         AssessmentItem(
             "pre_fir_passband",
-            "A low-pass FIR filter has a cutoff of 0.20Fs. Which sinusoidal component is most likely to be preserved more strongly?",
+            "一个 FIR 低通滤波器的截止频率为 0.20Fs。下列哪个正弦分量最可能得到较好的保留？",
             listOf(
                 "0.30Fs",
                 "0.40Fs",
@@ -150,12 +150,12 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "pre_fir_length",
-            "When the cutoff frequency is fixed, what is a typical effect of increasing the number of FIR filter taps?",
+            "保持截止频率不变，增加 FIR 滤波器的抽头数通常会有什么影响？",
             listOf(
-                "A sharper transition can be obtained, at the cost of more computation",
-                "The filter automatically becomes high-pass",
-                "The sampling frequency is reduced",
-                "The impulse response becomes a single sample"
+                "过渡带可以变窄，但计算量会增加",
+                "滤波器自动变成高通滤波器",
+                "采样频率降低",
+                "冲激响应只剩一个样本"
             ),
             0
         )
@@ -165,23 +165,23 @@ object LearningAssessment {
         // Lab 01 · Discrete-time signals (2)
         AssessmentItem(
             "post_signal_frequency",
-            "With amplitude, phase, and sample count unchanged, what happens when the frequency parameter of a discrete sinusoid is reduced?",
+            "保持幅度、相位和采样点数不变，降低离散正弦信号的频率参数会有什么结果？",
             listOf(
-                "Its peak-to-peak value must become zero",
-                "Its amplitude automatically doubles",
-                "Fewer oscillations appear across the displayed samples",
-                "It becomes a unit impulse"
+                "峰峰值一定变为零",
+                "幅度自动加倍",
+                "显示的采样点中可以看到更少次振荡",
+                "信号变成单位冲激"
             ),
             2
         ),
         AssessmentItem(
             "post_signal_amplitude",
-            "A sinusoid has amplitude A. If its amplitude is changed to 3A while frequency and phase stay fixed, how does its peak-to-peak value change?",
+            "一个正弦信号的幅度为 A。将幅度改为 3A，频率和相位保持不变，其峰峰值如何变化？",
             listOf(
-                "It becomes three times as large",
-                "It stays the same",
-                "It becomes twice as large",
-                "It becomes one third as large"
+                "变为原来的三倍",
+                "保持不变",
+                "变为原来的两倍",
+                "变为原来的三分之一"
             ),
             0
         ),
@@ -189,7 +189,7 @@ object LearningAssessment {
         // Lab 02 · Sampling and aliasing (3)
         AssessmentItem(
             "post_sampling_nyquist",
-            "A band-limited signal contains no frequency above 4 kHz. Which sampling rate is safely above the Nyquist boundary?",
+            "某带限信号的最高频率为 4 kHz。下列哪个采样频率高于奈奎斯特采样率？",
             listOf(
                 "5 kHz",
                 "10 kHz",
@@ -200,7 +200,7 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "post_sampling_alias_frequency",
-            "A 6 kHz sinusoid is sampled at 8 kHz. At what lower frequency will it appear after aliasing?",
+            "以 8 kHz 的采样频率对 6 kHz 的正弦信号采样。混叠后观测到的较低频率是多少？",
             listOf(
                 "1 kHz",
                 "6 kHz",
@@ -211,12 +211,12 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "post_sampling_above_nyquist",
-            "Why is increasing Fs from below 2f to well above 2f useful when sampling a sinusoid?",
+            "对正弦信号采样时，为什么将 Fs 从低于 2f 提高到远高于 2f 有帮助？",
             listOf(
-                "It guarantees the signal amplitude becomes larger",
-                "It makes every DFT coefficient identical",
-                "It reduces the risk that the sampled data represent a false lower frequency",
-                "It converts convolution into multiplication in time"
+                "能保证信号幅度变大",
+                "能使所有 DFT 系数相同",
+                "能降低采样序列因混叠而呈现虚假低频的风险",
+                "能将卷积变为时域乘法"
             ),
             2
         ),
@@ -224,7 +224,7 @@ object LearningAssessment {
         // Lab 03 · Discrete convolution (2)
         AssessmentItem(
             "post_convolution_length",
-            "Two finite sequences contain 4 and 3 samples. How many samples are in their linear convolution?",
+            "两个有限长序列分别包含 4 个和 3 个采样点。它们的线性卷积包含多少个采样点？",
             listOf(
                 "6",
                 "5",
@@ -235,12 +235,12 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "post_convolution_meaning",
-            "To compute y[n] in discrete convolution, what operation is performed for a chosen shift n?",
+            "计算离散卷积的 y[n] 时，对于选定的位移 n，需要执行哪种运算？",
             listOf(
-                "Subtract the two sequence lengths",
-                "Multiply overlapping samples of x[k] and h[n-k], then add the products",
-                "Keep only the largest input sample",
-                "Average the DFT frequencies"
+                "将两个序列的长度相减",
+                "将 x[k] 和 h[n−k] 重叠处的样本逐项相乘，再将乘积相加",
+                "只保留最大的输入样本",
+                "对 DFT 频点的频率取平均"
             ),
             1
         ),
@@ -248,7 +248,7 @@ object LearningAssessment {
         // Lab 04 · DFT and spectrum (3)
         AssessmentItem(
             "post_dft_bin_spacing",
-            "Samples are taken at Fs = 12 kHz and an N = 120 point DFT is used. What is the frequency-bin spacing?",
+            "以 Fs = 12 kHz 采样，并进行 N = 120 点 DFT。相邻频点之间的间隔是多少？",
             listOf(
                 "50 Hz",
                 "120 Hz",
@@ -259,23 +259,23 @@ object LearningAssessment {
         ),
         AssessmentItem(
             "post_dft_resolution",
-            "With Fs unchanged, the number of acquired samples N is increased from 80 to 160. What happens to the DFT bin spacing?",
+            "保持 Fs 不变，将采样点数 N 从 80 增加到 160。DFT 的频点间隔如何变化？",
             listOf(
-                "It doubles",
-                "It remains unchanged",
-                "It is halved",
-                "It becomes equal to N"
+                "增至原来的两倍",
+                "保持不变",
+                "减半",
+                "变为 N"
             ),
             2
         ),
         AssessmentItem(
             "post_dft_leakage",
-            "Compared with a tone located between DFT bins, a tone exactly aligned with one DFT bin generally shows what behavior?",
+            "与频率介于两个 DFT 频点之间的正弦信号相比，频率恰好落在一个 DFT 频点上的正弦信号通常有什么特点？",
             listOf(
-                "Its spectral energy is more concentrated at the corresponding bin",
-                "Its sampling frequency becomes lower",
-                "Its time-domain amplitude must be zero",
-                "Its convolution length increases"
+                "频谱能量更集中在对应频点上",
+                "采样频率变低",
+                "时域幅度一定为零",
+                "卷积长度增加"
             ),
             0
         ),
@@ -283,23 +283,23 @@ object LearningAssessment {
         // Lab 05 · FIR low-pass filtering (2)
         AssessmentItem(
             "post_fir_passband",
-            "A low-pass FIR filter has a cutoff of 0.30Fs. Which sinusoidal component is most likely to be attenuated strongly?",
+            "一个 FIR 低通滤波器的截止频率为 0.30Fs。下列哪个分量最可能受到较强的衰减？",
             listOf(
                 "0.10Fs",
                 "0.45Fs",
                 "0.20Fs",
-                "The DC component"
+                "直流分量"
             ),
             1
         ),
         AssessmentItem(
             "post_fir_length",
-            "Two low-pass FIR filters have the same cutoff, but one uses many more taps. Which statement is most typical?",
+            "两个 FIR 低通滤波器的截止频率相同，但其中一个抽头数多得多。下列哪种说法最符合一般情况？",
             listOf(
-                "The longer filter must become a high-pass filter",
-                "The longer filter always lowers the sampling rate",
-                "The longer filter can no longer have an impulse response",
-                "The longer filter can provide a narrower transition region but needs more computation"
+                "较长的滤波器一定会变成高通滤波器",
+                "较长的滤波器总会降低采样频率",
+                "较长的滤波器不再有冲激响应",
+                "较长的滤波器可以获得更窄的过渡带，但需要更多计算"
             ),
             3
         )
