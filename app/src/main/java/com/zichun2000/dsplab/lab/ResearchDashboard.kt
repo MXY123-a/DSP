@@ -77,7 +77,7 @@ fun ResearchDashboard() {
         Modifier.padding(horizontal = 16.dp, vertical = 12.dp).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(stringResource(R.string.nav_research), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.research_heading), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.research_intro), style = MaterialTheme.typography.bodyMedium)
 
         Card(Modifier.fillMaxWidth()) {
