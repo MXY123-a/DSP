@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- MainActivity -->
-    <string name="app_title">数字信号处理学习平台</string>
+    <string name="app_title">《数字信号处理学习平台》</string>
     <string name="app_name">数字信号处理实验室</string>
     <string name="lab_signals">离散时间信号</string>
     <string name="lab_sampling">采样与混叠</string>
@@ -18,8 +18,8 @@
     <string name="nav_home">首页</string>
     <string name="nav_labs">实验</string>
     <string name="nav_study">学习</string>
-    <string name="nav_research">研究</string>
-    <string name="home_heading">数字信号处理</string>
+    <string name="nav_research">研究数据</string>
+    <string name="home_heading">课程学习</string>
     <string name="home_intro">通过可视化和参数调节，在 Android 交互实验中学习数字信号处理。</string>
     <string name="home_lab_count">5 个交互实验</string>
     <string name="home_lab_path">信号 → 采样 → 卷积 → DFT → FIR 滤波</string>
@@ -28,7 +28,7 @@
     <string name="home_study_description">依次完成前测、实验和后测，评估学习成效。</string>
     <string name="home_start_study">开始测评</string>
     <string name="home_note">本应用是面向教学研究的轻量原型。</string>
-    <string name="labs_heading">数字信号处理实验</string>
+    <string name="labs_heading">实验项目</string>
     <string name="labs_intro">请选择一个实验。各实验均适合在手机竖屏上操作。</string>
     <string name="signal_intro">生成信号并测量其基本特征，观察幅度、频率、相位和衰减系数怎样影响离散序列。</string>
     <string name="signal_type_heading">1 · 信号类型</string>
