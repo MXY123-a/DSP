@@ -18,8 +18,8 @@
     <string name="nav_home">首页</string>
     <string name="nav_labs">实验</string>
     <string name="nav_study">学习</string>
-    <string name="nav_research">研究</string>
-    <string name="home_heading">课程学习</string>
+    <string name="nav_research">记录</string>
+    <string name="home_heading">首页</string>
     <string name="home_intro">通过可视化和参数调节，在 Android 交互实验中学习数字信号处理。</string>
     <string name="home_lab_count">5 个交互实验</string>
     <string name="home_lab_path">信号 → 采样 → 卷积 → DFT → FIR 滤波</string>
@@ -174,7 +174,7 @@
     <string name="research_export_cancelled">已取消导出。</string>
     <string name="research_export_success">研究数据已导出为 CSV 文件。</string>
     <string name="research_export_failed">无法导出 CSV 文件，请重试。</string>
-    <string name="research_heading">研究数据</string>
+    <string name="research_heading">学习记录</string>
     <string name="research_intro">本机学习测评概览</string>
     <string name="research_assessment">测评成绩</string>
     <string name="research_pre_test">前测</string>
